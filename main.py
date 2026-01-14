@@ -22,12 +22,25 @@ class Patate:
     def masse_peel(self, thickness=0.02):
         return self.volume_peel(thickness) * 1.10  # g
 
-x = 1000  # volume in cm3
+x = 100  # volume total en cm3
 
 grosse = Patate(x)
-petite = Patate(x/2)
+m1 = grosse.masse_peel() 
 
-m1 = grosse.masse_peel()
-m2 = petite.masse_peel()*2
+pourcent_en_plus = []
+values = []
 
-print(f"peau 1 grosse patate {m1}, peau 2 petites {m2}, ratio {m2/m1}")
+for i in range(1, 100):
+    petite = Patate(x/i)
+    mi = petite.masse_peel() * i 
+    percent = (mi / m1 - 1) * 100
+    values.append(i)
+    pourcent_en_plus.append(percent)
+
+plt.title("Patate Graph")
+plt.plot(values, pourcent_en_plus)
+
+plt.xlabel("Nombre de morceaux (i)")
+plt.ylabel("% d'épluchure en plus")
+plt.grid(True)
+plt.show()
